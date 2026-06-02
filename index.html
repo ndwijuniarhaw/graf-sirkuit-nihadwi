@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graf Sirkuit - Matematika Diskrit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <h2>Graf Sirkuit</h2>
+      <div class="nav-menu">
+        <a href="#materi">Materi</a>
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#contoh">Contoh Soal</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div>
+        <p class="badge">Matematika Diskrit</p>
+        <h1>Website Interaktif Materi Graf Sirkuit</h1>
+        <p>
+          Pelajari pengertian graf sirkuit, ciri-ciri sirkuit, perbedaannya dengan lintasan,
+          serta cek apakah urutan simpul membentuk sirkuit atau bukan.
+        </p>
+        <a href="#kalkulator" class="btn-primary">Coba Kalkulator</a>
+      </div>
+
+      <div class="graph-card">
+        <div class="node a">A</div>
+        <div class="node b">B</div>
+        <div class="node c">C</div>
+        <div class="node d">D</div>
+        <div class="line l1"></div>
+        <div class="line l2"></div>
+        <div class="line l3"></div>
+        <div class="line l4"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="materi" class="section">
+      <h2>Materi Graf Sirkuit</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Apa itu Graf?</h3>
+          <p>
+            Graf adalah struktur dalam matematika diskrit yang terdiri dari kumpulan
+            simpul atau vertex dan sisi atau edge yang menghubungkan dua simpul.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Apa itu Sirkuit?</h3>
+          <p>
+            Sirkuit adalah lintasan pada graf yang dimulai dan diakhiri pada simpul
+            yang sama. Artinya, simpul awal dan simpul akhir harus sama.
+          </p>
+          <div class="formula">A → B → C → A</div>
+        </div>
+
+        <div class="card">
+          <h3>Ciri-Ciri Sirkuit</h3>
+          <ul>
+            <li>Berawal dan berakhir pada simpul yang sama.</li>
+            <li>Memiliki minimal satu sisi.</li>
+            <li>Setiap pasangan simpul berurutan harus terhubung oleh sisi.</li>
+            <li>Pada sirkuit sederhana, simpul selain awal/akhir tidak boleh berulang.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Perbedaan Lintasan dan Sirkuit</h3>
+          <p>
+            Lintasan tidak harus kembali ke simpul awal, sedangkan sirkuit harus
+            kembali ke simpul awal.
+          </p>
+          <p><b>Lintasan:</b> A → B → C → D</p>
+          <p><b>Sirkuit:</b> A → B → C → A</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kalkulator" class="section calculator-section">
+      <h2>Kalkulator Graf Sirkuit</h2>
+      <p class="section-desc">
+        Masukkan daftar sisi graf dan urutan lintasan. Program akan mengecek apakah
+        urutan tersebut membentuk sirkuit atau bukan.
+      </p>
+
+      <div class="calculator-box">
+        <label for="edgesInput">Daftar Sisi Graf</label>
+        <textarea id="edgesInput" rows="4" placeholder="Contoh: A-B, B-C, C-A, C-D"></textarea>
+
+        <label for="pathInput">Urutan Lintasan</label>
+        <input id="pathInput" type="text" placeholder="Contoh: A-B-C-A" />
+
+        <button onclick="cekSirkuit()" class="btn-primary">Cek Sirkuit</button>
+        <button onclick="isiContoh()" class="btn-secondary">Isi Contoh</button>
+        <button onclick="resetKalkulator()" class="btn-danger">Reset</button>
+
+        <div id="hasilSirkuit" class="result-box"></div>
+      </div>
+    </section>
+
+    <section id="contoh" class="section">
+      <h2>Contoh Soal dan Pembuktian Manual</h2>
+
+      <div class="accordion">
+        <button onclick="toggleContoh(1)">Contoh Soal 1</button>
+        <div id="contoh1" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-A. Apakah A-B-C-A merupakan sirkuit?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B memiliki sisi A-B.</li>
+            <li>B ke C memiliki sisi B-C.</li>
+            <li>C ke A memiliki sisi C-A.</li>
+            <li>Simpul awal adalah A dan simpul akhir adalah A.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-C-A adalah sirkuit.</p>
+        </div>
+
+        <button onclick="toggleContoh(2)">Contoh Soal 2</button>
+        <div id="contoh2" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-D. Apakah A-B-C-D merupakan sirkuit?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B memiliki sisi A-B.</li>
+            <li>B ke C memiliki sisi B-C.</li>
+            <li>C ke D memiliki sisi C-D.</li>
+            <li>Simpul awal adalah A, sedangkan simpul akhir adalah D.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-C-D bukan sirkuit karena simpul awal dan akhir berbeda.</p>
+        </div>
+
+        <button onclick="toggleContoh(3)">Contoh Soal 3</button>
+        <div id="contoh3" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-D, D-A. Apakah A-B-C-D-A merupakan sirkuit?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B valid.</li>
+            <li>B ke C valid.</li>
+            <li>C ke D valid.</li>
+            <li>D ke A valid.</li>
+            <li>Simpul awal dan akhir sama, yaitu A.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-C-D-A adalah sirkuit.</p>
+        </div>
+
+        <button onclick="toggleContoh(4)">Contoh Soal 4</button>
+        <div id="contoh4" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: A-B, B-C, C-D, D-A. Apakah A-B-D-A merupakan sirkuit?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>A ke B memiliki sisi A-B.</li>
+            <li>B ke D tidak memiliki sisi B-D.</li>
+            <li>D ke A memiliki sisi D-A.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> A-B-D-A bukan sirkuit karena tidak ada sisi B-D.</p>
+        </div>
+
+        <button onclick="toggleContoh(5)">Contoh Soal 5</button>
+        <div id="contoh5" class="accordion-content">
+          <p><b>Soal:</b> Diketahui sisi graf: P-Q, Q-R, R-S, S-P, Q-S. Apakah P-Q-S-P merupakan sirkuit?</p>
+          <p><b>Penyelesaian:</b></p>
+          <ul>
+            <li>P ke Q memiliki sisi P-Q.</li>
+            <li>Q ke S memiliki sisi Q-S.</li>
+            <li>S ke P memiliki sisi S-P.</li>
+            <li>Simpul awal adalah P dan simpul akhir adalah P.</li>
+          </ul>
+          <p><b>Kesimpulan:</b> P-Q-S-P adalah sirkuit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kuis" class="section quiz-section">
+      <h2>Kuis Graf Sirkuit</h2>
+      <p class="section-desc">Jawab kuis berikut untuk menguji pemahamanmu.</p>
+
+      <div class="quiz-card">
+        <p><b>1. Sirkuit adalah lintasan yang berawal dan berakhir pada simpul yang...</b></p>
+        <input type="text" id="q1" placeholder="Jawaban kamu" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>2. Apakah A-B-C-A termasuk sirkuit?</b></p>
+        <input type="text" id="q2" placeholder="Ya / Tidak" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>3. Apakah A-B-C-D termasuk sirkuit?</b></p>
+        <input type="text" id="q3" placeholder="Ya / Tidak" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>4. Syarat utama sirkuit adalah simpul awal dan simpul akhir harus...</b></p>
+        <input type="text" id="q4" placeholder="Jawaban kamu" />
+      </div>
+
+      <div class="quiz-card">
+        <p><b>5. Jika urutan A-B-D-A tetapi tidak ada sisi B-D, apakah itu sirkuit?</b></p>
+        <input type="text" id="q5" placeholder="Ya / Tidak" />
+      </div>
+
+      <button onclick="cekKuis()" class="btn-primary">Cek Jawaban</button>
+
+      <div id="hasilKuis" class="result-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Website Materi Graf Sirkuit - Matematika Diskrit</p>
+    <p>Niha Dwi Juniar - NIM 2511191 - KELAS 2B</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
